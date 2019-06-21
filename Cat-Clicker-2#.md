@@ -11,7 +11,7 @@
 
 ## Approach
 
-Please refer to this commit `9826cf1`. Or live example [here](https://codepen.io/kivvvvv/pen/bPgyjw).
+Please refer to this commit `6505845`. Or live example [here](https://codepen.io/kivvvvv/pen/bPgyjw).
 
 I changed some part of the markup HTML, made it display 2 cats. So as the markup overall look like this:
 
@@ -51,3 +51,5 @@ What I did above are 2 things:
 
 1. I did make a reusable click handler by extracting an inline click handler into a function, `handlerClick`. And made it recieve a count element.
 2. I utilized the **Closure** to persist a click count, `iCount`. So, every time the click handler is called, it will **lexically** refer to `iCount`.
+
+You might feel familiar with this pattern. Because it is such a common pattern in React event handler. And this is what it essentially looks like in Vanilla Javascipt.
