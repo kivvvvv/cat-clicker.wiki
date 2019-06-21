@@ -8,7 +8,7 @@
   - The number of clicks should increment when the cat picture is clicked.
 
 ## Approach
-Please refer to this commit `de2a89b`. Or live example [here](https://codepen.io/kivvvvv/pen/OeWqNp).
+Please refer to this commit `668f926`. Or live example [here](https://codepen.io/kivvvvv/pen/OeWqNp).
 
 Except all the markup and styling. There are 2 things worth mentioning:
 ````javascript
@@ -22,7 +22,7 @@ Except all the markup and styling. There are 2 things worth mentioning:
   let iCount = 0;
 
   catImgEl.addEventListener("click", () => {
-    countEl.textContent = iCount++;
+    countEl.textContent = ++iCount;
   });
 })();
 
