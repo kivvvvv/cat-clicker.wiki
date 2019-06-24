@@ -165,3 +165,7 @@ window.onload = () => {
   renderCreditBadge(initialCatClickerDetail);
 };
 ```
+## Pre-Introduction to the MVO
+Talking about the approach. At this point, the current scale of this app, is still __manageable__. However, we have to realize the fact that **things always change**, meaning that the app might grows or changes, and so as its complexity. Hence, we developer, needs to build the app in such a way that it is going to be adaptive to reflect to those __changes__. But in this current approach, it will only get messier if we try to adjust to the changes; it is not a sustainable approach.
+
+So, it is about time, we need to use some pattern which is more scalable and flexible. And that, is the direct we are going next.
