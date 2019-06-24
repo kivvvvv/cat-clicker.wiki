@@ -25,7 +25,7 @@ I highly recommend this [video](https://youtu.be/AhyrzeU9LGI). It is the best ex
 
 ## Approach
 
-Please refer to this commit `f8a1e79`. Or live example [here](https://codepen.io/kivvvvv/pen/wLdjdm)
+Please refer to this commit `bfc6851`. Or live example [here](https://codepen.io/kivvvvv/pen/wLdjdm)
 
 No any changes in the markup and stying are made. Also all functionalities are still the same but it was divided into parts:
 
@@ -80,16 +80,13 @@ This `catNavbarView` is only responsible for rendering all the navbar items.
 
 - Its initialization, `init`, does 2 things:
   - Make a stored DOM query available for future use, `this.navbarEl`.
-  - Render itself, `this.render()`. It makes sense to render itself in its initialization, because in all cases, we need to show all the cat navigation bar at the beginning of this app.
+  - Render all Navbar items. It makes sense to render all Navbar items in its initialization, because in all cases, we need to show all the cat navigation bar at the beginning of this app.
 
 ```javascript
 const catNavbarView = {
   init: function() {
     this.navbarEl = document.querySelector(".navbar");
-    this.render();
-  },
-  // Render all Navbar items
-  render: function() {
+    // Render all Navbar items
     octopus.getCatClickerDetails().forEach(catClickerDetail => {
       const navbarItemEl = document.createElement("li");
       navbarItemEl.textContent = catClickerDetail.name;
