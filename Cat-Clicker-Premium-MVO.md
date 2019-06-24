@@ -178,3 +178,17 @@ const octopus = {
   getCatClickerDetails: () => model.catClickerDetails
 };
 ```
+
+Finally, initialize the octopus on load:
+
+```javascript
+window.onload = () => {
+  octopus.init();
+};
+```
+
+## The Final Change
+
+What I achived so far, I refactored the code, separated it into 3 interconnected parts. It is now more managable and more adaptable to the future changes.
+
+In the next section, the requirement will change for the last time. Which put our current code right now into the question, how flexible it is. Let's see it next.
