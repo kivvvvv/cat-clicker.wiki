@@ -53,3 +53,5 @@ What I did above are 2 things:
 2. I utilized the **Closure** to persist a click count, `iCount`. So, every time the click handler is called, it will **lexically** refer to `iCount`.
 
 You might feel familiar with this pattern. Because it is such a common pattern in React event handler. And this is what it essentially looks like in Vanilla Javascipt.
+
+Proceed to the [next](https://github.com/kivvvvv/cat-clicker/wiki/Cat-Clicker-Premium) section.

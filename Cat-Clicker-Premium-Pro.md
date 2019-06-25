@@ -23,7 +23,7 @@ This is the last change to the Cat Clicker. It is called Cat Clicker Premium **P
 
 ## Approach
 
-Please refer to this commit `xxxxxxx`. Or live example [here](https://codepen.io/kivvvvv/pen/ZdyEar)
+Please refer to this commit `e883eb0`. Or live example [here](https://codepen.io/kivvvvv/pen/ZdyEar)
 
 Some changes are made to the markup and styling. The summary as follows:
 

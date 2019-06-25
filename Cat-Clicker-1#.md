@@ -30,3 +30,4 @@ Except all the markup and styling. There are 2 things worth mentioning:
 1. The use of IFFE, is not pollute the global variable by scoping/containing all variables inside to a function. Although, I didn't use `var` keyword, but it is still a good practice.
 2. The `const` keyword is used intentionally for those DOM caching which I will __not reassign__ them.
 
+Proceed to the [next](https://github.com/kivvvvv/cat-clicker/wiki/Cat-Clicker-2%23) section.

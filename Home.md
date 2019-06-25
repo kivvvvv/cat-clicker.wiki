@@ -8,4 +8,4 @@ Let me take this quote:
 
 ![nicolus-quote](./img/IMG_0467.JPG)
 
-Next, let's go to the first requirement.
+Next, let's go to the [first](https://github.com/kivvvvv/cat-clicker/wiki/Cat-Clicker-1%23) requirement.
