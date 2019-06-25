@@ -1,6 +1,6 @@
 # Cat Clicker Premium Pro
 
-This is the change to the Cat Clicker. It is called Cat Clicker Premium **Pro**.
+This is the last change to the Cat Clicker. It is called Cat Clicker Premium **Pro**.
 
 ## Project Requirement
 
@@ -8,13 +8,12 @@ This is the change to the Cat Clicker. It is called Cat Clicker Premium **Pro**.
   - The application should display
     - a list of cats by name
     - an area to display the selected cat
-    - an admin button
+    - **an admin button**
     - **an admin area with inputs for changing the cat's name, url, and number of clicks (hidden by default)**
   - In the cat display area, the following should be displayed
     - the cat's name
     - a picture of the cat
     - text showing the number of clicks
-  - The specifics of the layout do not matter, so style it however you'd like.
 - Interaction
   - When a cat name is clicked in the list, the cat display area should update to show the data for the selected cat.
   - The number of clicks in the cat area should be unique to each cat, and should increment when the cat's picture is clicked.
@@ -29,13 +28,13 @@ Please refer to this commit `xxxxxxx`. Or live example [here](https://codepen.io
 Some changes are made to the markup and styling. The summary as follows:
 
 - Added a backdrop, which acts as a layer between a modal form and the actual app.
-- Added a modal, which will be shown when an *admin area* button is clicked. Inside this modal, there is a form, it is called *admin area* form, which displays all current information of the current displayed cat, which can also be edited.
+- Added a modal, which will be shown when an _admin area_ button is clicked. Inside this modal, there is a form, it is called _admin area_ form, which displays all current information of the current displayed cat, which can also be edited.
 
 Next, let's see the changes in Javscript:
 
 ### The Model
 
-The only change in the modal is this new property, `currentCatDetail`. It is used to track the current cat detail, so as its name. It will be updated later along the process to reflex the most updated cat detail:
+The only change in the modal is this new property, `currentCatDetail`. It is used to track the current cat detail, so as its name. It will be updated later along the process to **reflex the most updated cat detail**:
 
 ```javascript
 const model = {
@@ -77,7 +76,7 @@ Two views are created according to this new requirement:
   - Make a stored DOM query available for future use.
   - Bind event listeners to all elements that are used to control behaviors(showing/hiding) of a backdrop and a form modal.
 
-Note that the `showAdminArea()` method sequentially call a render method on the `viewAdminAreaForm` view, which will me mentioned next:
+Notice that the `showAdminArea()` method sequentially call a render method on the `viewAdminAreaForm` view, which will me mentioned next:
 
 ```javascript
 const viewAdminArea = {
@@ -114,8 +113,8 @@ const viewAdminArea = {
 
 - Its initialization, `init`, does 2 things:
   - Make a stored DOM query available for future use.
-  - Bind event listeners to an *admin area* form element, which listens for the `submit` event.
-- Its `render()` method is used to render an _admin area_ form. 
+  - Bind event listeners to an _admin area_ form element, which listens for the `submit` event.
+- Its `render()` method is used to render an _admin area_ form.
 
 Through the octopus, it provides `getCurrentCatDetail()` method, so this view can get the access to the`catClickerDetails` property on the Model for rendering a form with the most current cat detail:
 
@@ -191,7 +190,8 @@ const catNavbarView = {
 ```
 
 #### catClickerView
-- Inside `init()`, we use the Octopus's method, `setCurrentCatDetail` to set the `currentCatDetail` in the model, when we intially render this view:
+
+- Inside `init()`, the Octopus's method is used, `setCurrentCatDetail`, to set the `currentCatDetail` in the model, when this view initially render:
 
 ```javascript
  const catClickerView = {
@@ -206,7 +206,7 @@ const catNavbarView = {
       this.render(initialCatClickerDetail);
       octopus.setCurrentCatDetail(initialCatClickerDetail);
     },
-/* 
+/*
   ...
 */
 ```
@@ -230,6 +230,9 @@ const octopus = {
     (model.currentCatDetail = currentCatDetail),
   getCurrentCatDetail: () => model.currentCatDetail,
   editCurrentCatDetail: function({ name, alt, url, creditBadge, count }) {
+    // The <getCurrentCatDetail()> method returns an object that has a reference-
+    // to the original <catClickerDetails>.
+    // So any changes be made to this object, will reflex the original.
     const currentCatDetail = this.getCurrentCatDetail();
     currentCatDetail.name = name;
     currentCatDetail.alt = alt;
@@ -241,3 +244,14 @@ const octopus = {
   }
 };
 ```
+
+## Final Word
+
+When we organize a code base in such a way that:
+
+- Promote the separation of concerns
+- Increase flexibility
+
+When it needs to adapt to any change, it will likely to be a minimal change and much easier to introduce a new functionality.
+
+Although, this pattern, MVO, is use as a hypothetical example, to help understanding about a more complex pattern such as MVC, MVP, MVVM, etc. However, there are still many ways to organize the code, many patterns and organizational frameworks to be explored. Hopefully, this series will be your starting point to learn more patterns in the future.
